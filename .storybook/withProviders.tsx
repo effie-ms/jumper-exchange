@@ -5,6 +5,7 @@ import { DefaultThemeProvider } from '../src/providers/ThemeProvider/DefaultThem
 import { MUIThemeProvider } from '../src/providers/ThemeProvider/MUIThemeProvider';
 import TranslationsProvider from '../src/providers/TranslationProvider';
 import { WalletProvider } from '../src/providers/WalletProvider/WalletProvider';
+import { JumperUIProvider } from '../src/providers/JumperUIProvider/JumperUIProvider';
 import { SettingsStoreProvider } from '../src/stores/settings';
 import initTranslations from '../src/app/i18n';
 import { defaultNS, fallbackLng, namespaces } from '../src/i18n';
@@ -50,17 +51,19 @@ export const withProviders = (Story: () => ReactNode, context) => {
           locale={fallbackLng}
           resources={resources}
         >
-          <DefaultThemeProvider themes={mockThemes} activeTheme={activeTheme}>
-            <WalletProvider>
-              <MUIThemeProvider>
-                <SettingsStoreProvider>
-                  <ThemeBridge theme={activeTheme}>
-                    <Story {...context} />
-                  </ThemeBridge>
-                </SettingsStoreProvider>
-              </MUIThemeProvider>
-            </WalletProvider>
-          </DefaultThemeProvider>
+          <JumperUIProvider>
+            <DefaultThemeProvider themes={mockThemes} activeTheme={activeTheme}>
+              <WalletProvider>
+                <MUIThemeProvider>
+                  <SettingsStoreProvider>
+                    <ThemeBridge theme={activeTheme}>
+                      <Story {...context} />
+                    </ThemeBridge>
+                  </SettingsStoreProvider>
+                </MUIThemeProvider>
+              </WalletProvider>
+            </DefaultThemeProvider>
+          </JumperUIProvider>
         </TranslationsProvider>
       </ReactQueryProvider>
     </NuqsAdapter>
