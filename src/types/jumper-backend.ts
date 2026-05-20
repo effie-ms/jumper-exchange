@@ -675,8 +675,6 @@ export interface EarnOpportunityWithLatestAnalytics {
   lockupMonths?: number;
   /** The cap in dollar */
   capInDollar?: string;
-  /** @deprecated */
-  rewardsApy?: number;
   forYou: boolean;
   interactionFlags: EarnInteractionFlags;
   latest: EarnOpportunityHistoryItem;
@@ -940,8 +938,6 @@ export interface EarnOpportunityWithScore {
   lockupMonths?: number;
   /** The cap in dollar */
   capInDollar?: string;
-  /** @deprecated */
-  rewardsApy?: number;
   forYou: boolean;
   interactionFlags: EarnInteractionFlags;
   latest: EarnOpportunityHistoryItem;
