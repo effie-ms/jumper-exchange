@@ -21,10 +21,11 @@ export const rankCardSx: SxProps<Theme> = (theme: Theme) => {
     position: 'relative',
     display: 'flex',
     flexDirection: 'column',
+    // Fill the wrapper, which the flex row stretches to match the Pass card.
+    height: '100%',
     padding: 0,
     overflow: 'hidden',
     border: 'none',
-    minHeight: theme.spacing(28.75),
     color: palette.white.main,
     background: `radial-gradient(100% 102.09% at 100% 100%, ${palette.accent1.main} 29.33%, ${palette.accent2.main} 100%)`,
     boxShadow: `inset 0px 1px 0px 0px ${palette.white.main}, 0px 4px 24px 0px ${palette.alphaDark200.main}`,
