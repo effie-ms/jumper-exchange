@@ -1,4 +1,5 @@
-import { PaginationProps, QuestStrapiApi } from '@/utils/strapi/StrapiApi';
+import type { PaginationProps } from '@/utils/strapi/StrapiApi';
+import { QuestStrapiApi } from '@/utils/strapi/StrapiApi';
 import type { QuestData, StrapiResponse } from 'src/types/strapi';
 import { getStrapiApiAccessToken } from 'src/utils/strapi/strapiHelper';
 
@@ -13,6 +14,7 @@ export async function getQuestsWithNoCampaignAttached(
   const urlParams = new QuestStrapiApi()
     .filterByNoCampaignAttached()
     .filterByStartAndEndDateIncludingUpcoming(daysAhead)
+    .filterByNotEnded()
     .addPaginationParams({
       page: pagination.page,
       pageSize: pagination.pageSize,
